@@ -53,7 +53,7 @@ int main() {
 Compile it like this
 
 ```bash
-# The OpenMP flat depends on the compiler
+# The OpenMP flag depends on the compiler
 # intel : -openmp
 # gcc : -fopenmp
 # pgcc : -mp
@@ -68,8 +68,8 @@ Hello, World!
 Hello, World!
 ```
 
-The exact number of "`Hello, Worlds`" depends on the number of cores of your machine,
-for example I got 12 my laptop.
+The exact number of "`Hello, Worlds`" depends on the number of cores of your machine.
+For example, I got 12 on my laptop.
 
 ## Threads and processes
 
@@ -78,23 +78,30 @@ You can change the default number of threads using `export OMP_NUM_THREADS=8`
 Here are some useful library functions in the `omp.h` library
 
 ```cpp
-// Check the number of threads
-printf("Max Threads: %d\n", omp_get_max_threads());
-printf("Current number of threads: %d\n", omp_get_num_threads());
-printf("Current Thread ID: %d\n", omp_get_thread_num());
+#include <omp.h>
+#include <stdio.h>
 
-// Modify the number of threads
-omp_set_num_threads(int);
+int main() {
+    // Check the number of threads
+    printf("Max Threads: %d\n", omp_get_max_threads());
+    printf("Current number of threads: %d\n", omp_get_num_threads());
+    printf("Current Thread ID: %d\n", omp_get_thread_num());
 
-// Check if we are in a parallel region
-omp_in_parallel();
+    // Set the default thread count
+    omp_set_num_threads(8);
 
-// Dynamically vary the number of threads
-omp_set_dynamic(int);
-omp_get_dynamic();
+    // Check if we are in a parallel region
+    omp_in_parallel();
 
-// Check the number of processors
-printf("Number of processors: %d\n", omp_num_procs());
+    // Let OpenMP dynamically vary the thread count
+    omp_set_dynamic(1);
+    omp_get_dynamic();
+
+    // Check the number of processors
+    printf("Number of processors: %d\n", omp_get_num_procs());
+
+    return 0;
+}
 ```
 
 ## Private and shared variables
@@ -125,7 +132,8 @@ printf("Number of processors: %d\n", omp_num_procs());
 OpenMP provides a number of directives to control the synchronization of threads
 
 ```cpp
-#pragma omp parallel {
+#pragma omp parallel
+{
 
     /* `critical`: the enclosed code block will be executed by only one thread
      * at a time, and not simultaneously executed by multiple threads. It is
@@ -169,7 +177,7 @@ OpenMP provides a number of directives to control the synchronization of threads
 
     /* `reduction` : Combines the results of each thread's computation into a
      * single result.  */
-    #pragma omp parallel for reduction(+:sum)
+    #pragma omp for reduction(+:sum)
     for (int i = 0; i < N; ++i) {
         sum += a[i] * b[i];
     }
@@ -193,7 +201,7 @@ int main() {
       // Current thread ID
       printf("Thread ID: %d\n", omp_get_thread_num());
 
-#pragma omp barrier <--- Wait here until other threads have returned
+#pragma omp barrier // Wait here until other threads have reached this point
       if(omp_get_thread_num() == 0)
       {
           printf("\nNumber of active threads: %d\n", omp_get_num_threads());
@@ -273,11 +281,11 @@ Speedup: 3.2973
 
 It should be noted that this example is fairly contrived and the actual speedup
 depends on implementation and it should also be noted that serial code may run
-faster than parallel code due to cache preformace.
+faster than parallel code due to cache performance.
 
 ## Example
 
-The following example uses OpenMP to calculate the Mandlebrot set
+The following example uses OpenMP to calculate the Mandelbrot set
 
 ```cpp
 #include <iostream>
@@ -342,5 +350,5 @@ int main() {
 ## Resources
 
 - [Intro to parallel programming](https://tildesites.bowdoin.edu/~ltoma/teaching/cs3225-GIS/fall17/Lectures/openmp.html)
-- [Tutorials currated by OpenMP](https://www.openmp.org/resources/tutorials-articles/)
+- [Tutorials curated by OpenMP](https://www.openmp.org/resources/tutorials-articles/)
 - [OpenMP cheatsheet](https://www.openmp.org/wp-content/uploads/OpenMPRefCard-5-2-web.pdf)
