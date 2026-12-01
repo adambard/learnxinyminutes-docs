@@ -53,7 +53,7 @@ int main() {
 Compile it like this
 
 ```bash
-# The OpenMP flat depends on the compiler
+# The OpenMP flag depends on the compiler
 # intel : -openmp
 # gcc : -fopenmp
 # pgcc : -mp
@@ -68,8 +68,8 @@ Hello, World!
 Hello, World!
 ```
 
-The exact number of "`Hello, Worlds`" depends on the number of cores of your machine,
-for example I got 12 my laptop.
+The exact number of "`Hello, Worlds`" depends on the number of cores of your machine.
+For example, I got 12 on my laptop.
 
 ## Threads and processes
 
@@ -281,11 +281,11 @@ Speedup: 3.2973
 
 It should be noted that this example is fairly contrived and the actual speedup
 depends on implementation and it should also be noted that serial code may run
-faster than parallel code due to cache preformace.
+faster than parallel code due to cache performance.
 
 ## Example
 
-The following example uses OpenMP to calculate the Mandlebrot set
+The following example uses OpenMP to calculate the Mandelbrot set
 
 ```cpp
 #include <iostream>
@@ -350,5 +350,5 @@ int main() {
 ## Resources
 
 - [Intro to parallel programming](https://tildesites.bowdoin.edu/~ltoma/teaching/cs3225-GIS/fall17/Lectures/openmp.html)
-- [Tutorials currated by OpenMP](https://www.openmp.org/resources/tutorials-articles/)
+- [Tutorials curated by OpenMP](https://www.openmp.org/resources/tutorials-articles/)
 - [OpenMP cheatsheet](https://www.openmp.org/wp-content/uploads/OpenMPRefCard-5-2-web.pdf)
