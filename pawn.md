@@ -24,8 +24,15 @@ console when the plugin is loaded in AMX Mod X.
 // here so the examples use the same style across lines.
 #pragma semicolon 1
 
+// #define substitutes tokens; #if selects code before compilation.
+// The default applies only if the build did not define STARTING_SCORE.
+#if !defined STARTING_SCORE
+    #define STARTING_SCORE 7
+#endif
+
 #define LABEL_CAPACITY 24
-const STARTING_SCORE = 7;
+#define DOUBLE(%1) ((%1) * 2)
+const MAX_SCORE = DOUBLE(10);
 
 enum RoundState
 {
@@ -101,9 +108,9 @@ public plugin_init()
 
     new score = STARTING_SCORE;
     add_points(score);
-    add_points(score, 2);               // score is now 10
+    add_points(score, 2);               // 10 with the default score
 
-    new Float:fraction = score_fraction(score, 20);
+    new Float:fraction = score_fraction(score, MAX_SCORE);
     new bool:is_ready = score >= 10;
     new RoundState:round_state = Round_Running;
 
@@ -128,14 +135,31 @@ public plugin_init()
 
     // AMXX Pawn uses ^ escapes by default: ^" is a literal double quote.
     server_print("One ^"quoted^" word");
+
+    // The string must match the exported name, including the @.
+    set_task(0.1, "@announce_round");
+}
+
+// A leading @ exports this function without the public keyword.
+@announce_round()
+{
+    server_print("Rounds started: %d", g_Rounds);
 }
 ```
 
-A `public` function is exported so the host can call it. A `native`
-declaration describes a function the host implements; declaring one
-does not provide an implementation. A `forward` declares a function
-signature in advance. A `stock` function is compiled only when needed,
-which makes it useful in include files.
+`#include` reads declarations from another file. `#define` performs text
+substitution with no runtime call; `%1` is the first macro argument. A
+`const` instead declares a named constant. Try passing `STARTING_SCORE=9`
+to `amxxpc`: `#if !defined` then skips the default.
+
+Both `public name()` and `@name()` export a function, but its name is
+`name` in the first case and `@name` in the second. Use `public` when the
+host expects a fixed name such as `plugin_init`; renaming it to
+`@plugin_init` will not make it an AMX Mod X init callback.
+
+`native` declares a function implemented by the host. `forward` declares a
+signature in advance. A `stock` function is only included in the compiled
+plugin if it is used, which is useful in include files.
 
 For more, see the [Pawn Language Guide][pawn-guide] and the
 [AMX Mod X API reference][amxx-api].
