@@ -159,7 +159,7 @@ process(data) = {
 length(s: String) -> Int = s.length()
 
 # Lambda expressions
-square = x => x * 2
+square = x => x * x
 sum = (a, b) => a + b
 
 # Multi-line lambdas
