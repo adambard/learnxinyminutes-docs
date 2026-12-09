@@ -11,6 +11,11 @@ features a register-based VM with optional JIT compilation, Erlang-style
 processes, and Hindley-Milner type inference. The name comes from Greek
 (nostos) meaning "homecoming."
 
+Many examples below are bare expressions, such as `1 + 2`, meant to be
+typed into the REPL (start it with `nostos repl`). In a `.nos` source file,
+the top level only allows declarations and bindings, so write `x = 1 + 2`
+there, or put the expressions inside `main() = { ... }`.
+
 ```nostos
 # Single-line comments start with a hash.
 
