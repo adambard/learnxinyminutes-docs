@@ -23,7 +23,6 @@ there, or put the expressions inside `main() = { ... }`.
    are wrapped like this. *#
 
 ## Documentation comments use double hash.
-## They are available via introspection at runtime.
 
 ## 1. Primitive Types
 
@@ -65,19 +64,6 @@ name = "Alice"
 # Mutable variables use `var`
 var count = 0
 count = count + 1     # no compound assignment operators like +=
-
-# Variables are block-scoped. Rebinding an immutable variable to
-# a different value is a runtime error (like Erlang's unification).
-x = 5
-x = 5             # OK — same value
-# x = 10          # ERROR — x is already bound to 5
-
-# Shadowing in inner scopes is allowed
-result = {
-    x = 10        # shadows outer x within this block
-    x + 1         # => 11
-}
-# x is still 5 here
 
 # Type annotations are optional (inference handles most cases)
 age: Int = 30
@@ -156,7 +142,7 @@ process(data) = {
 }
 
 # Type annotations on functions
-length(s: String) -> Int = s.length()
+shout(s: String) -> String = s.toUpper() ++ "!"
 
 # Lambda expressions
 square = x => x * x
@@ -196,8 +182,8 @@ fib(1) = 1
 fib(n) = fib(n - 1) + fib(n - 2)
 
 # Pattern matching on lists
-sum([]) = 0
-sum([head | tail]) = head + sum(tail)
+sumList([]) = 0
+sumList([head | tail]) = head + sumList(tail)
 
 # Quicksort in three lines
 quicksort([]) = []
@@ -207,8 +193,8 @@ quicksort([pivot | rest]) =
     quicksort(rest.filter(x => x >= pivot))
 
 # Guards with `when`
-abs(n) when n >= 0 = n
-abs(n) = -n
+absolute(n) when n >= 0 = n
+absolute(n) = -n
 
 classify(n) when n > 0 = "positive"
 classify(n) when n < 0 = "negative"
@@ -234,7 +220,7 @@ compare(a, b) = match (a > b, a < b) {
 
 # Destructuring assignment
 (a, b) = (1, 2)
-{name: n, age: a} = %{"name": "Alice", "age": 30}
+User(name: n, age: years) = User("Alice", 30)    # records, see section 8
 [first | rest] = [1, 2, 3]
 
 # Wildcard _ ignores a value
@@ -243,7 +229,7 @@ compare(a, b) = match (a > b, a < b) {
 ## 7. Control Flow
 
 # If expression (always returns a value)
-max(a, b) = if a > b then a else b
+larger(a, b) = if a > b then a else b
 
 sign(n) =
     if n > 0 then 1
@@ -274,9 +260,17 @@ main() = {
         } else ()
     }
 
-    # Early return
-    found
+    found    # the last expression is the return value
 }
+
+# Early return with `return`
+indexOfNegative(xs) = {
+    for i = 0 to xs.length() {
+        if xs[i] < 0 then return i
+    }
+    -1    # no negative number found
+}
+indexOfNegative([3, 7, -2, 5])    # => 2
 
 ## 8. Types
 
@@ -486,13 +480,14 @@ increment() = { requestCount = requestCount + 1; requestCount }
 show(42)                            # => "42" (any value to string)
 
 # JSON
+use stdlib.json.{jsonParse, jsonStringify}
 data = jsonParse("{\"name\": \"Alice\"}")
 str = jsonStringify(data)
 
 # File I/O
-(status, content) = File.readAll("config.txt")
-(status, _) = File.writeAll("output.txt", "Hello!")
-(status, exists) = File.exists("config.txt")
+content = File.readAll("config.txt")     # throws on error
+File.writeAll("output.txt", "Hello!")
+exists = File.exists("config.txt")      # => true or false
 
 # Encoding
 encoded = Base64.encode("Hello!")
@@ -510,8 +505,10 @@ valid = Crypto.bcryptVerify("password", bcrypt)
 ## 14. HTTP and Networking
 
 # HTTP client
-(status, resp) = Http.get("https://api.example.com/data")
-(status, resp) = Http.post("https://api.example.com", body)
+resp = Http.get("https://api.example.com/data")
+resp.status    # => 200
+resp.body      # response body as a string
+resp = Http.post("https://api.example.com", "Hello!")
 
 # HTTP server (handler receives a single request argument)
 use stdlib.server.*
@@ -562,17 +559,16 @@ Pg.close(conn)
 
 ## 16. Introspection
 
-# Nostos has full runtime introspection.
+# Nostos has runtime introspection of values and types.
 
 # Value introspection
-typeOf(42)            # get the type of any value
-point.fields()        # list field names of a record
-point.toMap()         # convert record to map
+typeOf(42)                        # => "Int"
+typeOf(Point(3.0, 4.0))           # => "Record"
+tagOf(Some(3))                    # => "Some" (variant constructor name)
 
-# Function introspection
-fib.name              # => "fib"
-fib.arity             # => 1
-fib.source            # => source code as string
+# Type introspection
+typeInfo("Point").get("kind")     # => "record"
+typeInfo("Point").get("fields")   # field names and types
 
 # REPL tools
 # :profile fib(35)    — measure execution time
