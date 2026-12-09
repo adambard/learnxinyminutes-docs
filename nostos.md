@@ -64,8 +64,7 @@ name = "Alice"
 
 # Mutable variables use `var`
 var count = 0
-count = count + 1     # OK
-count += 1            # shorthand works too
+count = count + 1     # no compound assignment operators like +=
 
 # Variables are block-scoped. Rebinding an immutable variable to
 # a different value is a runtime error (like Erlang's unification).
@@ -81,9 +80,9 @@ result = {
 # x is still 5 here
 
 # Type annotations are optional (inference handles most cases)
-Int age = 30
-String greeting = "hi"
-List[Int] nums = [1, 2, 3]
+age: Int = 30
+greeting: String = "hi"
+nums: List[Int] = [1, 2, 3]
 
 ## 3. Operators
 
@@ -203,9 +202,9 @@ sum([head | tail]) = head + sum(tail)
 # Quicksort in three lines
 quicksort([]) = []
 quicksort([pivot | rest]) =
-    quicksort(rest.filter(x => x < pivot))
-    ++ [pivot]
-    ++ quicksort(rest.filter(x => x >= pivot))
+    quicksort(rest.filter(x => x < pivot)) ++
+    [pivot] ++
+    quicksort(rest.filter(x => x >= pivot))
 
 # Guards with `when`
 abs(n) when n >= 0 = n
@@ -527,8 +526,8 @@ main() = serve(8080, handler)    # each request is spawned as a process
 # TCP sockets
 server = Tcp.listen(9000)
 client = Tcp.accept(server)
-Tcp.send(client, "Hello!")
-message = Tcp.receive(client)
+Tcp.write(client, "Hello!")
+message = Tcp.read(client, 1024)   # read up to 1024 bytes
 
 # WebSockets
 ws = WebSocket.connect("wss://echo.websocket.org")
