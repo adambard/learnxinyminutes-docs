@@ -2,14 +2,19 @@
 name: Nostos
 filename: learnnostos.nos
 contributors:
-    - ["Hallvard Ystad", "https://github.com/hallyhaa"]
+    - ["Hallvard Ystad", "https://gitlab.com/hallyhaa"]
 ---
 
 Nostos is a functional-first programming language with lightweight
-concurrency, pattern matching, and non-blocking I/O. Built in Rust, it
+concurrency, pattern matching and non-blocking I/O. Built in Rust, it
 features a register-based VM with optional JIT compilation, Erlang-style
 processes, and Hindley-Milner type inference. The name comes from Greek
-(nostos) meaning "homecoming."
+([nostos/νόστος](https://en.wikipedia.org/wiki/Nostos)) meaning "homecoming."
+
+Many examples below are bare expressions, such as `1 + 2`, meant to be
+typed into the REPL (start it with `nostos repl`). In a `.nos` source file,
+the top level only allows declarations and bindings, so write `x = 1 + 2`
+there, or put the expressions inside `main() = { ... }`.
 
 ```nostos
 # Single-line comments start with a hash.
@@ -18,7 +23,6 @@ processes, and Hindley-Milner type inference. The name comes from Greek
    are wrapped like this. *#
 
 ## Documentation comments use double hash.
-## They are available via introspection at runtime.
 
 ## 1. Primitive Types
 
@@ -59,26 +63,12 @@ name = "Alice"
 
 # Mutable variables use `var`
 var count = 0
-count = count + 1     # OK
-count += 1            # shorthand works too
-
-# Variables are block-scoped. Rebinding an immutable variable to
-# a different value is a runtime error (like Erlang's unification).
-x = 5
-x = 5             # OK — same value
-# x = 10          # ERROR — x is already bound to 5
-
-# Shadowing in inner scopes is allowed
-result = {
-    x = 10        # shadows outer x within this block
-    x + 1         # => 11
-}
-# x is still 5 here
+count = count + 1     # no compound assignment operators like +=
 
 # Type annotations are optional (inference handles most cases)
-Int age = 30
-String greeting = "hi"
-List[Int] nums = [1, 2, 3]
+age: Int = 30
+greeting: String = "hi"
+nums: List[Int] = [1, 2, 3]
 
 ## 3. Operators
 
@@ -152,10 +142,10 @@ process(data) = {
 }
 
 # Type annotations on functions
-length(s: String) -> Int = s.length()
+shout(s: String) -> String = s.toUpper() ++ "!"
 
 # Lambda expressions
-square = x => x * 2
+square = x => x * x
 sum = (a, b) => a + b
 
 # Multi-line lambdas
@@ -192,19 +182,19 @@ fib(1) = 1
 fib(n) = fib(n - 1) + fib(n - 2)
 
 # Pattern matching on lists
-sum([]) = 0
-sum([head | tail]) = head + sum(tail)
+sumList([]) = 0
+sumList([head | tail]) = head + sumList(tail)
 
 # Quicksort in three lines
 quicksort([]) = []
 quicksort([pivot | rest]) =
-    quicksort(rest.filter(x => x < pivot))
-    ++ [pivot]
-    ++ quicksort(rest.filter(x => x >= pivot))
+    quicksort(rest.filter(x => x < pivot)) ++
+    [pivot] ++
+    quicksort(rest.filter(x => x >= pivot))
 
 # Guards with `when`
-abs(n) when n >= 0 = n
-abs(n) = -n
+absolute(n) when n >= 0 = n
+absolute(n) = -n
 
 classify(n) when n > 0 = "positive"
 classify(n) when n < 0 = "negative"
@@ -230,7 +220,7 @@ compare(a, b) = match (a > b, a < b) {
 
 # Destructuring assignment
 (a, b) = (1, 2)
-{name: n, age: a} = %{"name": "Alice", "age": 30}
+User(name: n, age: years) = User("Alice", 30)    # records, see section 8
 [first | rest] = [1, 2, 3]
 
 # Wildcard _ ignores a value
@@ -239,7 +229,7 @@ compare(a, b) = match (a > b, a < b) {
 ## 7. Control Flow
 
 # If expression (always returns a value)
-max(a, b) = if a > b then a else b
+larger(a, b) = if a > b then a else b
 
 sign(n) =
     if n > 0 then 1
@@ -267,12 +257,28 @@ main() = {
         if i * i > 50 then {
             found = i
             break
-        } else ()
+        }
     }
+    # found => 8
 
-    # Early return
-    found
+    var oddSum = 0
+    for i = 0 to 10 {
+        if i % 2 == 0 then continue
+        oddSum = oddSum + i
+    }
+    # oddSum => 25
+
+    found    # the last expression is the return value
 }
+
+# Early return with `return`
+indexOfNegative(xs) = {
+    for i = 0 to xs.length() {
+        if xs[i] < 0 then return i
+    }
+    -1    # no negative number found
+}
+indexOfNegative([3, 7, -2, 5])    # => 2
 
 ## 8. Types
 
@@ -301,8 +307,9 @@ type Direction = North | South | East | West
 # Generic types
 type Tree[T] = Leaf | Node(T, Tree[T], Tree[T])
 
-type Option[T] = None | Some(T)
-type Result[T, E] = Ok(T) | Err(E)
+# Option and Result are built in, defined like this:
+# type Option[T] = None | Some(T)
+# type Result[T, E] = Ok(T) | Err(E)
 
 # Pattern matching on types
 depth(Leaf) = 0
@@ -391,7 +398,7 @@ outer =
 
 # Nostos uses lightweight processes (like Erlang).
 # Each process is ~2KB. You can spawn millions of them.
-# All I/O is non-blocking — no async/await needed.
+# All I/O is non-blocking, so no async/await is needed.
 
 # Spawn a process
 pid = spawn { some_function() }
@@ -451,9 +458,9 @@ pong() = receive {
 # Thread-safe global variables with mvar (type annotation required)
 mvar requestCount: Int = 0
 
-# Reads and writes are atomic within a function — no other
+# Reads and writes are atomic within a function. No other
 # process can modify the mvar between read and write here.
-increment() = { requestCount = requestCount + 1; requestCount }
+countRequest() = { requestCount = requestCount + 1; requestCount }
 
 ## 13. Standard Library
 
@@ -482,17 +489,18 @@ increment() = { requestCount = requestCount + 1; requestCount }
 show(42)                            # => "42" (any value to string)
 
 # JSON
+use stdlib.json.{jsonParse, jsonStringify}
 data = jsonParse("{\"name\": \"Alice\"}")
 str = jsonStringify(data)
 
 # File I/O
-(status, content) = File.readAll("config.txt")
-(status, _) = File.writeAll("output.txt", "Hello!")
-(status, exists) = File.exists("config.txt")
+content = File.readAll("config.txt")     # throws on error
+File.writeAll("output.txt", "Hello!")
+exists = File.exists("config.txt")      # => true or false
 
 # Encoding
 encoded = Base64.encode("Hello!")
-encoded = Url.encode("a=1&b=2")
+urlEncoded = Url.encode("a=1&b=2")
 
 # Time
 now = Time.now()
@@ -506,8 +514,10 @@ valid = Crypto.bcryptVerify("password", bcrypt)
 ## 14. HTTP and Networking
 
 # HTTP client
-(status, resp) = Http.get("https://api.example.com/data")
-(status, resp) = Http.post("https://api.example.com", body)
+resp = Http.get("https://api.example.com/data")
+resp.status    # => 200
+resp.body      # response body as a string
+resp = Http.post("https://api.example.com", "Hello!")
 
 # HTTP server (handler receives a single request argument)
 use stdlib.server.*
@@ -522,8 +532,8 @@ main() = serve(8080, handler)    # each request is spawned as a process
 # TCP sockets
 server = Tcp.listen(9000)
 client = Tcp.accept(server)
-Tcp.send(client, "Hello!")
-message = Tcp.receive(client)
+Tcp.write(client, "Hello!")
+message = Tcp.read(client, 1024)   # read up to 1024 bytes
 
 # WebSockets
 ws = WebSocket.connect("wss://echo.websocket.org")
@@ -539,41 +549,40 @@ conn = Pg.connect(
 # Parameterized queries (prevents SQL injection)
 rows = Pg.query(conn,
     "SELECT name, email FROM users WHERE age > $1",
-    (18))
+    [18])
 
 rows.map(row => println(row.0 ++ ": " ++ row.1))
 
 # Typed results
 use stdlib.db.{query}
-type User = { name: String, email: String }
-users: List[User] = query[User](conn,
+type Customer = { name: String, email: String }
+customers: List[Customer] = query[Customer](conn,
     "SELECT name, email FROM users", ())
 
 # Transactions
 Pg.begin(conn)
-Pg.query(conn, "INSERT INTO users (name) VALUES ($1)", ("Alice"))
+Pg.query(conn, "INSERT INTO users (name) VALUES ($1)", ["Alice"])
 Pg.commit(conn)
 
 Pg.close(conn)
 
 ## 16. Introspection
 
-# Nostos has full runtime introspection.
+# Nostos has runtime introspection of values and types.
 
 # Value introspection
-typeOf(42)            # get the type of any value
-point.fields()        # list field names of a record
-point.toMap()         # convert record to map
+typeOf(42)                        # => "Int"
+typeOf(Point(3.0, 4.0))           # => "Record"
+tagOf(Some(3))                    # => "Some" (variant constructor name)
 
-# Function introspection
-fib.name              # => "fib"
-fib.arity             # => 1
-fib.source            # => source code as string
+# Type introspection
+typeInfo("Point").get("kind")     # => "record"
+typeInfo("Point").get("fields")   # field names and types
 
 # REPL tools
-# :profile fib(35)    — measure execution time
-# :debug factorial    — set a breakpoint
-# :type expr          — show inferred type
+# :profile fib(35)    measure execution time
+# :debug factorial    set a breakpoint
+# :type expr          show inferred type
 
 ## 17. FFI (Rust Extensions)
 
@@ -617,7 +626,7 @@ main() = {
 
     println("Size: " ++ show(size(tree)))       # 7
     println("Sum: " ++ show(sum_tree(tree)))     # 28
-    println("Sorted: " ++ show(inorder(tree)))   # [1,2,3,4,5,6,7]
+    println("Sorted: " ++ show(inorder(tree)))   # [1, 2, 3, 4, 5, 6, 7]
 
     doubled = map_tree(x => x * 2, tree)
     println("Doubled sum: " ++ show(sum_tree(doubled)))  # 56
@@ -628,6 +637,6 @@ main() = {
 
 * [Nostos Tutorial](https://heynostos.tech) - Full tutorial and documentation
 * [Nostos on GitHub](https://github.com/pegesund/nostos)
-* [Nostos on GitHub](https://github.com/pegesund/nostos/blob/master/README.md) - Source code and examples
+* [Source code and examples on GitHub](https://github.com/pegesund/nostos/blob/master/README.md)
 * [Nostos Releases](https://github.com/pegesund/nostos/releases/latest)
 * [VS Code Extension](https://github.com/pegesund/nostos/tree/master/editors/vscode) - Editor support with LSP
