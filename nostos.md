@@ -257,8 +257,16 @@ main() = {
         if i * i > 50 then {
             found = i
             break
-        } else ()
+        }
     }
+    # found => 8
+
+    var oddSum = 0
+    for i = 0 to 10 {
+        if i % 2 == 0 then continue
+        oddSum = oddSum + i
+    }
+    # oddSum => 25
 
     found    # the last expression is the return value
 }
@@ -299,8 +307,9 @@ type Direction = North | South | East | West
 # Generic types
 type Tree[T] = Leaf | Node(T, Tree[T], Tree[T])
 
-type Option[T] = None | Some(T)
-type Result[T, E] = Ok(T) | Err(E)
+# Option and Result are built in, defined like this:
+# type Option[T] = None | Some(T)
+# type Result[T, E] = Ok(T) | Err(E)
 
 # Pattern matching on types
 depth(Leaf) = 0
@@ -389,7 +398,7 @@ outer =
 
 # Nostos uses lightweight processes (like Erlang).
 # Each process is ~2KB. You can spawn millions of them.
-# All I/O is non-blocking — no async/await needed.
+# All I/O is non-blocking, so no async/await is needed.
 
 # Spawn a process
 pid = spawn { some_function() }
@@ -449,9 +458,9 @@ pong() = receive {
 # Thread-safe global variables with mvar (type annotation required)
 mvar requestCount: Int = 0
 
-# Reads and writes are atomic within a function — no other
+# Reads and writes are atomic within a function. No other
 # process can modify the mvar between read and write here.
-increment() = { requestCount = requestCount + 1; requestCount }
+countRequest() = { requestCount = requestCount + 1; requestCount }
 
 ## 13. Standard Library
 
@@ -491,7 +500,7 @@ exists = File.exists("config.txt")      # => true or false
 
 # Encoding
 encoded = Base64.encode("Hello!")
-encoded = Url.encode("a=1&b=2")
+urlEncoded = Url.encode("a=1&b=2")
 
 # Time
 now = Time.now()
@@ -540,19 +549,19 @@ conn = Pg.connect(
 # Parameterized queries (prevents SQL injection)
 rows = Pg.query(conn,
     "SELECT name, email FROM users WHERE age > $1",
-    (18))
+    [18])
 
 rows.map(row => println(row.0 ++ ": " ++ row.1))
 
 # Typed results
 use stdlib.db.{query}
-type User = { name: String, email: String }
-users: List[User] = query[User](conn,
+type Customer = { name: String, email: String }
+customers: List[Customer] = query[Customer](conn,
     "SELECT name, email FROM users", ())
 
 # Transactions
 Pg.begin(conn)
-Pg.query(conn, "INSERT INTO users (name) VALUES ($1)", ("Alice"))
+Pg.query(conn, "INSERT INTO users (name) VALUES ($1)", ["Alice"])
 Pg.commit(conn)
 
 Pg.close(conn)
@@ -571,9 +580,9 @@ typeInfo("Point").get("kind")     # => "record"
 typeInfo("Point").get("fields")   # field names and types
 
 # REPL tools
-# :profile fib(35)    — measure execution time
-# :debug factorial    — set a breakpoint
-# :type expr          — show inferred type
+# :profile fib(35)    measure execution time
+# :debug factorial    set a breakpoint
+# :type expr          show inferred type
 
 ## 17. FFI (Rust Extensions)
 
@@ -617,7 +626,7 @@ main() = {
 
     println("Size: " ++ show(size(tree)))       # 7
     println("Sum: " ++ show(sum_tree(tree)))     # 28
-    println("Sorted: " ++ show(inorder(tree)))   # [1,2,3,4,5,6,7]
+    println("Sorted: " ++ show(inorder(tree)))   # [1, 2, 3, 4, 5, 6, 7]
 
     doubled = map_tree(x => x * 2, tree)
     println("Doubled sum: " ++ show(sum_tree(doubled)))  # 56
@@ -628,6 +637,6 @@ main() = {
 
 * [Nostos Tutorial](https://heynostos.tech) - Full tutorial and documentation
 * [Nostos on GitHub](https://github.com/pegesund/nostos)
-* [Nostos on GitHub](https://github.com/pegesund/nostos/blob/master/README.md) - Source code and examples
+* [Source code and examples on GitHub](https://github.com/pegesund/nostos/blob/master/README.md)
 * [Nostos Releases](https://github.com/pegesund/nostos/releases/latest)
 * [VS Code Extension](https://github.com/pegesund/nostos/tree/master/editors/vscode) - Editor support with LSP
