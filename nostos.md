@@ -2,14 +2,14 @@
 name: Nostos
 filename: learnnostos.nos
 contributors:
-    - ["Hallvard Ystad", "https://github.com/hallyhaa"]
+    - ["Hallvard Ystad", "https://gitlab.com/hallyhaa"]
 ---
 
 Nostos is a functional-first programming language with lightweight
-concurrency, pattern matching, and non-blocking I/O. Built in Rust, it
+concurrency, pattern matching and non-blocking I/O. Built in Rust, it
 features a register-based VM with optional JIT compilation, Erlang-style
 processes, and Hindley-Milner type inference. The name comes from Greek
-(nostos) meaning "homecoming."
+([nostos/νόστος](https://en.wikipedia.org/wiki/Nostos)) meaning "homecoming."
 
 Many examples below are bare expressions, such as `1 + 2`, meant to be
 typed into the REPL (start it with `nostos repl`). In a `.nos` source file,
