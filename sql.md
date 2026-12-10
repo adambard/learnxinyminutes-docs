@@ -95,8 +95,8 @@ SELECT dept_no, COUNT(dept_no) FROM dept_emp GROUP BY dept_no
 HAVING COUNT(dept_no) > 100;
 
 -- Aliases, using the optional keyword AS, can be used for column/table names.
-SELECT COUNT(A.*) AS total_employees, COUNT(B.*) total_departments
-FROM employees AS A, departments B;
+SELECT (SELECT COUNT(A.emp_no) FROM employees AS A) AS total_employees,
+       (SELECT COUNT(B.dept_no) FROM departments B) total_departments;
 
 -- Common date format is "yyyy-mm-dd".
 -- However, it can vary according to the implementation, the operating system, and the session's locale.
