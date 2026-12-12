@@ -10,6 +10,8 @@ contributors:
 
 Scala - the scalable language
 
+*Note: This tutorial documents Scala 2.*
+
 ```scala
 /////////////////////////////////////////////////
 // 0. Basics
