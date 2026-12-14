@@ -10,11 +10,10 @@ workloads, systems code, and portable execution. It ships a hosted bytecode VM,
 a WebAssembly browser runtime, a self-hosted native x86-64 compiler, and a
 C/Python embedding interface.
 
-The example below follows the Blyx 0.5/0.6 portable core specification and runs
-directly with `blyxc run learnblyx.blyx`.
+Save the example as `learnblyx.blyx` and run `blyxc run learnblyx.blyx` with
+Blyx 0.6.0. The comments beside the print statements show the expected output.
 
 ```blyx
-#!/usr/bin/env blyx
 //! Module documentation comments start with `//!`.
 
 // Single-line comments start with two slashes.
@@ -23,10 +22,6 @@ directly with `blyxc run learnblyx.blyx`.
    /* and can be nested arbitrarily deep. */
    Closing the outer block comment ends it.
 */
-
-// Compile-time top-level constants require an explicit type annotation.
-const SCALE: i64 = 2;
-const EPSILON: f64 = 1.0e-6;
 
 /// Item documentation comments start with `///`.
 /// Functions declare typed parameters and an optional return type (`->`).
@@ -69,35 +64,37 @@ fn main() {
 
     // Variables are immutable by default; type annotations are optional.
     let answer = 42;
+    let scale: i64 = 2;
+    let epsilon: f64 = 1.0e-6;
     let explicit: i64 = 1_000;
 
     // Integer literals also support hexadecimal, octal, and binary bases.
     let hex_val = 0x1F;        // 31
     let oct_val = 0o755;       // 493
     let bin_val = 0b1010_0101; // 165
-    assert_eq!(hex_val + oct_val + bin_val, 689);
+    println!(hex_val + oct_val + bin_val); // 689
 
     // Floating-point numbers are IEEE 754 binary64 (`f64`).
     let pi: f64 = 3.14159;
     let sci: f64 = 1.5e2;
-    assert!(sci > pi && EPSILON > 0.0);
+    println!(sci > pi && epsilon > 0.0); // true
 
     // Booleans, characters, and UTF-8 strings (with standard escapes).
     let active: bool = true && !false;
     let slash: char = '/';
     let greeting: str = "Hello, Blyx!\t\u{21}";
-    assert!(active);
+    println!(active); // true
 
     // Use `let mut` for mutable bindings.
     let mut counter: i64 = 0;
     counter += 10;
     counter -= 3;
-    assert_eq!(counter, 7);
+    println!(counter); // 7
 
     // Bitwise and shift operators work on `i64`.
     let masked = (0xFF & 0x0F) | 0x10;
     let shifted = (masked << 1) >> 1;
-    assert_eq!(shifted, 31);
+    println!(shifted); // 31
 
     // --------------- //
     // 2. Control Flow //
@@ -105,21 +102,21 @@ fn main() {
 
     // `if` / `else` is an expression that returns a value.
     let status = if answer > 40 { "ready" } else { "wait" };
-    assert_eq!(status, "ready");
+    println!(status); // ready
 
     // `for` iterates over exclusive (`..`) or inclusive (`..=`) ranges.
     let mut sum = 0;
     for i in 1..=5 {
-        sum += add(i, i) * SCALE;
+        sum += add(i, i) * scale;
     }
-    assert_eq!(sum, 60);
+    println!(sum); // 60
 
     // `while` loops repeat while a boolean condition holds.
     let mut n = 0;
     while n < 4 {
         n += 1;
     }
-    assert_eq!(n, 4);
+    println!(n); // 4
 
     // `loop` creates an unbounded loop controlled by `continue` and `break`.
     let mut steps = 0;
@@ -132,13 +129,13 @@ fn main() {
             break;
         }
     }
-    assert_eq!(steps, 4);
+    println!(steps); // 4
 
     // Pattern matching via `match`.
-    assert_eq!(classify(-1), "sentinel");
-    assert_eq!(classify(0), "zero");
-    assert_eq!(classify(25), "high");
-    assert_eq!(classify(10), "normal");
+    println!(classify(-1)); // sentinel
+    println!(classify(0)); // zero
+    println!(classify(25)); // high
+    println!(classify(10)); // normal
 
     // --------------- //
     // 3. Vectors      //
@@ -147,21 +144,22 @@ fn main() {
     // Vector literals hold `f64` elements with value semantics.
     let samples = [1.0, 2.0, 3.0, 4.0];
     let weights = [0.5, 1.0, 1.5, 2.0];
-    assert_eq!(len(samples), 4);
-    assert_eq!(at(samples, 2), 3.0);
+    println!(len(samples)); // 4
+    println!(at(samples, 2)); // 3
 
     let energy = weighted_energy(samples, weights);
-    assert!(energy > 19.0);
+    // The dot product is 15. Half the sample sum adds 5.
+    println!(energy); // 20
 
     // --------------- //
     // 4. Output       //
     // --------------- //
 
-    // Built-in macros: `print!`, `println!`, `assert!`, and `assert_eq!`.
+    // Use `println!` to print one value per line.
     println!(greeting);
-    println!(clamp_positive(explicit));
-    println!(slash);
-    println!(energy);
+    println!(clamp_positive(explicit)); // 1000
+    println!(slash); // /
+    println!(answer); // 42
 }
 ```
 
@@ -170,9 +168,11 @@ fn main() {
 - [Official Website][site]
 - [Language Reference][docs]
 - [Portable Core Specification (0.5)][spec]
+- [Blyx 0.6 execution profiles][profiles]
 - [GitHub Repository][repo]
 
 [site]: https://www.blyx-lang.space/
 [docs]: https://doc.blyx-lang.space/guide/language-reference
 [spec]: https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/docs/spec/0.5.md
+[profiles]: https://github.com/Rahulchaube1/blyxxxx/blob/blyx-main/docs/spec/0.6.md
 [repo]: https://github.com/Rahulchaube1/blyxxxx
