@@ -1120,6 +1120,7 @@ print(my_function.__doc__)  # => 'Adds two numbers together.'
 * [A curated list of awesome Python frameworks, libraries and software](https://github.com/vinta/awesome-python)
 * [Official Style Guide for Python](https://peps.python.org/pep-0008/)
 * [Python 3 Computer Science Circles](https://cscircles.cemc.uwaterloo.ca/)
+* [Python Practice Programs, OnlineCompiler.io](https://onlinecompiler.io/python-programs)
 * [Dive Into Python 3](https://www.diveintopython3.net/)
 * [Python Tutorial for Intermediates](https://pythonbasics.org/)
 * [Build a Desktop App with Python](https://pythonpyqt.com/)
