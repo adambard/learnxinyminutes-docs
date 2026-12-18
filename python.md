@@ -1029,7 +1029,7 @@ def double_numbers(iterable):
 # process the next value in the iterable. This allows them to perform
 # operations on otherwise prohibitively large value ranges.
 # NOTE: `range` replaces `xrange` in Python 3.
-for i in double_numbers(range(1, 900000000)):  # `range` is a generator.
+for i in double_numbers(range(1, 900000000)):  # `range` is a iterable.
     print(i)
     if i >= 30:
         break
