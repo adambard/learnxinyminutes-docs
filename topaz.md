@@ -114,4 +114,4 @@ for value in [3, 0] {
 
 - [Official first program](https://topaz.ooo/v5.21/en/docs/getting-started)
 - [Language tour](https://topaz.ooo/v5.21/en/docs/language-tour)
-- [Compiler release source](https://github.com/studiohaze/topaz)
+- [Installation](https://topaz.ooo/en/docs/install)
