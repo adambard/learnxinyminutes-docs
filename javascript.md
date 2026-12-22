@@ -284,7 +284,7 @@ if (colour == "red" || colour == "blue"){
 }
 
 // && and || "short circuit", which is useful for setting default values.
-var name = otherName || "default";
+var displayName = otherName || "default";
 
 // The `switch` statement checks for equality with `===`.
 // Use 'break' after each case
@@ -615,7 +615,7 @@ isEven(7); // false
 
 // The "equivalent" of this function in the traditional syntax would look like this:
 
-function isEven(number) {
+function isEvenTraditional(number) {
     return number % 2 === 0;
 };
 
