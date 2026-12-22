@@ -333,7 +333,8 @@ filled_dict.setdefault("five", 5)  # filled_dict["five"] is set to 5
 filled_dict.setdefault("five", 6)  # filled_dict["five"] is still 5
 
 # Adding to a dictionary
-filled_dict.update({"four":4})  # => {"one": 1, "two": 2, "three": 3, "four": 4}
+filled_dict.update({"four": 4})  # => None (updates the dictionary in place)
+filled_dict  # => {"one": 1, "two": 2, "three": 3, "five": 5, "four": 4}
 filled_dict["four"] = 4         # another way to add to dict
 
 # Remove keys from a dictionary with del
