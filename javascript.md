@@ -124,7 +124,7 @@ null === undefined; // = false
 "This is a string".charAt(0);  // = 'T'
 
 // ...or use `substring` to get larger pieces.
-"Hello world".substring(0, 5); // = "Hello"
+"Hello world".substring(6, 11); // = "world"
 
 // `length` is a property, so don't use ().
 "Hello".length; // = 5
