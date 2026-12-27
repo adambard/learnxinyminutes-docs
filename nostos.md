@@ -65,6 +65,10 @@ name = "Alice"
 var count = 0
 count = count + 1     # no compound assignment operators like +=
 
+# Assigning to an immutable variable again is a compile error,
+# also from an inner block
+# x = 10              # ERROR: cannot reassign immutable variable 'x'
+
 # Type annotations are optional (inference handles most cases)
 age: Int = 30
 greeting: String = "hi"
