@@ -28,13 +28,13 @@ La complexité de cet algorithme peut être réduite en utilisant une meilleure 
 Le même concept peut être appliqué pour trouver le chemin le plus long dans un graphe acyclique orienté.  
 
 ```python
- for i=0 to n-1
-            LS[i]=1
-            for j=0 to i-1
-                        if (a[i] >  a[j] and LS[i]<LS[j])
-                                    LS[i] = LS[j]+1
- for i=0 to n-1
-            if (largest < LS[i])
+def lis_length(a):
+    lengths = [1] * len(a)
+    for i in range(len(a)):
+        for j in range(i):
+            if a[j] < a[i]:
+                lengths[i] = max(lengths[i], lengths[j] + 1)
+    return max(lengths, default=0)
 ```
 
 ### Problèmes classiques de programmation dynamique
