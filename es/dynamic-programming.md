@@ -31,13 +31,13 @@ La complejidad de este algoritmo podría reducirse mediante el uso de una mejor 
 Un concepto similar se podría aplicar para encontrar la trayectoria más larga en un grafo acíclico dirigido (DAG).
 
 ```python
-for i=0 to n-1
-    LS[i]=1
-    for j=0 to i-1
-        if (a[i] >  a[j] and LS[i]<LS[j])
-            LS[i] = LS[j]+1
-for i=0 to n-1
-    if (largest < LS[i])
+def lis_length(a):
+    lengths = [1] * len(a)
+    for i in range(len(a)):
+        for j in range(i):
+            if a[j] < a[i]:
+                lengths[i] = max(lengths[i], lengths[j] + 1)
+    return max(lengths, default=0)
 ```
 
 ### Algunos problemas famosos de Programación Dinámica (DP).
