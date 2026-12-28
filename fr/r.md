@@ -395,8 +395,8 @@ vec[6]	# NA
 length(vec)	# 4
 # Vous pouvez réaliser des opérations sur des vecteurs entiers ou des
 # sous-ensembles de vecteurs
-vec * 4	# 16 20 24 28
-vec[2:3] * 5	# 25 30
+vec * 4	# 32 36 40 44
+vec[2:3] * 5	# 45 50
 any(vec[2:3] == 8) # FALSE
 # Et R a beaucoup de méthodes statistiques pré-construites pour les vecteurs :
 mean(vec)	# 9.5

@@ -369,8 +369,8 @@ vec[6]	# NA
 # Puedes encontrar la longitud de un vector con length()
 length(vec)	# 4
 # Puedes realizar operaciones con vectores enteros o con subconjuntos de vectores
-vec * 4	# 16 20 24 28
-vec[2:3] * 5	# 25 30
+vec * 4	# 32 36 40 44
+vec[2:3] * 5	# 45 50
 any(vec[2:3] == 8) # FALSE
 # y R tiene muchas funciones pre-definidas para resumir vectores
 mean(vec)	# 9.5
