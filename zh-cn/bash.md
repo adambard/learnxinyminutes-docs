@@ -79,7 +79,8 @@ echo Hello, $Name!
 
 # 通常的 if 结构看起来像这样：
 # 'man test' 可查看更多的信息
-if [ $Name -ne $USER ]
+# 用 != 比较字符串，用 -ne 比较整数。
+if [ "$Name" != "$USER" ]
 then
     echo "Your name isn't your username"
 else
