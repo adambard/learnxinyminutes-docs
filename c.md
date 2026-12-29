@@ -807,7 +807,8 @@ typedef void (*my_fnp_type)(char *);
 "%s";    // string
 "%f";    // float
 "%ld";   // long
-"%3.2f"; // minimum 3 digits left and 2 digits right decimal float
+"%3.2f"; // Minimum field width of 3 characters, 2 digits after the decimal point.
+         // For example, 1.5 prints as 1.50 (4 characters).
 "%7.4s"; // (can do with strings too)
 "%c";    // char
 "%p";    // pointer. NOTE: need to (void *)-cast the pointer, before passing
