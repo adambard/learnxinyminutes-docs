@@ -52,11 +52,23 @@ fn add2(x: i32, y: i32) -> i32 {
     x + y
 }
 
+// Macros
+// `macro_rules!` defines a macro. Match an expression and expand it into
+// an array containing two copies of its value.
+macro_rules! pair {
+    ($value:expr) => {
+        [$value; 2]
+    };
+}
+
 #[allow(unused_variables)]
 #[allow(unused_assignments)]
 #[allow(dead_code)]
 // Main function
 fn main() {
+    // The ! marks a macro invocation, just like in println! below.
+    assert_eq!(pair!(add2(1, 2)), [3, 3]);
+
     // Numbers //
 
     // Immutable bindings
