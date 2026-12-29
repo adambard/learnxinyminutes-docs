@@ -118,12 +118,12 @@ echo  'a' <? 'B'         | " True
 echo  'a' <# 'B'         | " False
 
 " Regular expression matching
-echo  "hi" =~  "hello"    | " Regular expression match, uses 'ignorecase'
-echo  "hi" =~# "hello"    | " Regular expression match, case sensitive
-echo  "hi" =~? "hello"    | " Regular expression match, case insensitive
-echo  "hi" !~  "hello"    | " Regular expression unmatch, use 'ignorecase'
-echo  "hi" !~# "hello"    | " Regular expression unmatch, case sensitive
-echo  "hi" !~? "hello"    | " Regular expression unmatch, case insensitive
+echo  "hello" =~  "^He"    | " Match using 'ignorecase'
+echo  "hello" =~# "^He"    | " False (case sensitive)
+echo  "hello" =~? "^He"    | " True (case insensitive)
+echo  "hello" !~  "^He"    | " Negated match using 'ignorecase'
+echo  "hello" !~# "^He"    | " True (case sensitive)
+echo  "hello" !~? "^He"    | " False (case insensitive)
 
 " Boolean operations are possible.
 
