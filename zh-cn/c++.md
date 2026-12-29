@@ -48,11 +48,11 @@ int main(int argc, char** argv)
 
 // 然而，C++和C语言也有一些区别：
 
-// 在C++中，字符字面量的大小是一个字节。
-sizeof('c') == 1
+// 在C++中，普通单字符字面量 'c' 的类型是char，占一个字节。
+sizeof('c') == sizeof(char)
 
-// 在C语言中，字符字面量的大小与int相同。
-sizeof('c') == sizeof(10)
+// 在C语言中，同一个 'c' 的类型是int，大小取决于具体实现。
+sizeof('c') == sizeof(int)
 
 
 // C++的函数原型与函数定义是严格匹配的
