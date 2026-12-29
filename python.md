@@ -33,6 +33,18 @@ syntactic clarity. It's basically executable pseudocode.
 # You have numbers
 3  # => 3
 
+# Underscores can separate groups of digits for readability
+1_000_000  # => 1000000
+
+# Integer literals in different bases
+0b101010  # => 42 (binary)
+0o52      # => 42 (octal)
+0x2A      # => 42 (hexadecimal)
+
+# Scientific notation produces a float
+4.2e1   # => 42.0
+42E-2   # => 0.42
+
 # Math is what you would expect
 1 + 1   # => 2
 8 - 1   # => 7
