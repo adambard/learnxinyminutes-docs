@@ -589,6 +589,25 @@ if (Object.create === undefined){ // don't overwrite it if it exists
 
 // ES6 Additions
 
+// Calling a generator function (function*) returns an iterator.
+// Each next() resumes the function until it yields a value or finishes.
+function* countdown(n){
+    while (n > 0){
+        yield n;
+        n--;
+    }
+}
+
+var steps = countdown(2);
+steps.next(); // { value: 2, done: false }
+steps.next(); // { value: 1, done: false }
+steps.next(); // { value: undefined, done: true }
+
+// A for/of loop calls next() for you.
+for (var step of countdown(3)){
+    console.log(step); // Logs 3, then 2, then 1.
+}
+
 // The "let" keyword allows you to define variables in a lexical scope, 
 // as opposed to a function scope like the var keyword does.
 let name = "Billy";
