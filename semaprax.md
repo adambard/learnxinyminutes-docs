@@ -5,14 +5,16 @@ contributors:
 filename: learnsemaprax.spx
 ---
 
-SEMAPRAX is an experimental systems programming language built around a stable
-semantic program graph. Human-readable `.spx` source is the canonical Git
-projection, while the versioned graph is the preferred interface for agents.
+SEMAPRAX is a systems programming language. You edit plain-text `.spx`
+files and keep them in Git. The compiler builds a semantic graph that
+tools can query. An `@id` lets a tool track a declaration even when you
+rename it.
 
-The current Rust implementation is pre-alpha research software. It has bounded
-native C11/Clang and WebAssembly Core compiler lanes, but its language, graph
-schemas, diagnostics, and ABIs will change. Do not use it for production or
-safety-critical workloads.
+The toolchain is in beta for evaluation and development. This example was
+tested with Semaprax v0.14.0. Save it as `learnsemaprax.spx` and run the
+commands at the end of the example. The program returns its answer as an
+exit status. In a POSIX shell, run `echo $?` immediately after
+`semaprax run learnsemaprax.spx` to see `42`.
 
 Official site: <https://wavect.io/semaprax/>
 Source: <https://github.com/wavect/semaprax>
