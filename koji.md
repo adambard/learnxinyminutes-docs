@@ -23,7 +23,7 @@ kojic test learnkoji.kj
 # Comments start with a hash. Koji has no block comments.
 
 # A comment right above a declaration documents it:
-# editors show it wherever the name is used.
+# Editors show it wherever the name is used.
 
 ###########################################
 ## 1. Variables and primitive types
